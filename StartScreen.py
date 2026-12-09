@@ -1,4 +1,6 @@
 # Importing Libraries
+from turtle import width
+
 import pygame
 
 # Initialising Pygame Library
@@ -16,15 +18,47 @@ screen = pygame.display.set_mode(screensize)
 
 # Declaring the font location
 
-talina = "/Assets\Talina.otf"
-king = pygame.image.load("Assets\chessking.png").convert_alpha()
-background = pygame.image.load("Assets\startbackground.png").convert_alpha()
+talina = "Assets/Talina.otf"
+king = pygame.image.load("Assets/chessking.png").convert_alpha()
+background = pygame.image.load("Assets/startbackground.png").convert_alpha()
 
 # Setting the window caption
 pygame.display.set_caption("Start Screen")
 
 # Clock setup
 clock = pygame.time.Clock()
+
+#Button class
+class Button():
+    def __init__(self, x, y, image, scale):
+        width = image.get_width()
+        height = image.get_height()
+        self.image = pygame.transform.scale(image, (int(width * scale), int(height * scale)))
+        self.rect = self.image.get_rect()
+        self.rect.topleft = (x, y)
+        self.clicked = False
+
+    def draw_button(self, surface):
+        action = False
+        pos = pygame.mouse.get_pos()
+
+        if self.rect.collidepoint(pos):
+            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
+                self.clicked = True
+                action = True
+
+            if pygame.mouse.get_pressed()[0] == 0:
+                self.clicked = False
+
+        surface.blit(self.image, (self.rect.x, self.rect.y))
+
+#Load images for buttons
+#start_img = pygame.image.load("Assets/startbutton.png").convert_alpha()
+#quit_img = pygame.image.load("Assets/quitbutton.png").convert_alpha()
+
+# Creating the button objects
+#start_button = Button(500, 350, start_img, 0.5)
+#quit_button = Button(500, 400, quit_img, 0.5)
 
 # Program loop
 done = False
