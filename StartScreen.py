@@ -1,6 +1,4 @@
 # Importing Libraries
-from turtle import width
-
 import pygame
 
 # Initialising Pygame Library
@@ -41,6 +39,7 @@ class Button():
     def draw_button(self, surface):
         action = False
         pos = pygame.mouse.get_pos()
+        
 
         if self.rect.collidepoint(pos):
             if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
@@ -49,16 +48,17 @@ class Button():
 
             if pygame.mouse.get_pressed()[0] == 0:
                 self.clicked = False
-
         surface.blit(self.image, (self.rect.x, self.rect.y))
 
+        return action
+
 #Load images for buttons
-#start_img = pygame.image.load("Assets/startbutton.png").convert_alpha()
-#quit_img = pygame.image.load("Assets/quitbutton.png").convert_alpha()
+start_img = pygame.image.load("Assets/startbutton.png").convert_alpha()
+quit_img = pygame.image.load("Assets/quitbutton.png").convert_alpha()
 
 # Creating the button objects
-#start_button = Button(500, 350, start_img, 0.5)
-#quit_button = Button(500, 400, quit_img, 0.5)
+start_button = Button(469, 350, start_img, 0.125)
+quit_button = Button(469, 450, quit_img, 0.125)
 
 # Program loop
 done = False
@@ -69,15 +69,11 @@ while done == False:
             done = True
     
     # Draw onto the screen
-    screen.fill(WHITE)
-    
-    # Setting up mouse position variable
-    mospos = pygame.mouse.get_pos()
+    screen.fill(WHITE)    
     
     # Setting up the font
     font = pygame.font.Font(None, 25)
     title = pygame.font.Font(talina, 100)
-    text = font.render(str(mospos), True, BLACK)
     
     # Blitting the start background
     screen.blit(background, (0,0))
@@ -91,8 +87,15 @@ while done == False:
 
     # Blitting the text
 
-    screen.blit(text, [250, 500])
     screen.blit(text1, [100, 25])
+
+
+    # Bltitting the buttons and checking if there pressed
+    if start_button.draw_button(screen):
+        import DifficultySelection
+        done = True
+    elif quit_button.draw_button(screen):
+        done = True
 
     
     # Draws behind the screen and flips it over so the user sees
