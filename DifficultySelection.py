@@ -1,5 +1,7 @@
 # Importing Libraries
 import pygame
+# Importing Button class from Buttton 
+from Buttton import Button
 
 
 # Initialising Pygame Library
@@ -8,6 +10,13 @@ pygame.init()
 # Defining Colours
 BLACK = (0,0,0)
 WHITE = (255,255,255)
+RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+BLUE = (0, 0, 255)
+YELLOW = (255, 255, 0)
+CYAN = (0, 255, 255)
+MAGENTA = (255, 0, 255)
+
 
 # Setting up screen variables
 WIDTH = 1000
@@ -17,9 +26,11 @@ screen = pygame.display.set_mode(screensize)
 
 # Declaring the locations
 talina = "Assets/Talina.otf"
-
 background = pygame.image.load("Assets/difficultybackground.png").convert_alpha()
 
+#Font file names
+title = pygame.font.Font(talina, 50)
+button_font = pygame.font.Font(talina, 25)
 
 # Setting the window caption
 pygame.display.set_caption("Difficulty Selection Screen")
@@ -27,6 +38,10 @@ pygame.display.set_caption("Difficulty Selection Screen")
 # Clock setup
 clock = pygame.time.Clock()
 
+# Buttons
+
+easy = Button(100, 150, text="Easy", font=button_font, text_colour=BLACK)
+medium = Button(100, 250, text="Medium", font=button_font, text_colour=RED)
 
 # Program loop
 done = False
@@ -42,7 +57,7 @@ while done == False:
     
     # Setting up the font
     font = pygame.font.Font(None, 25)
-    title = pygame.font.Font(talina, 50)
+    talina_font = pygame.font.Font(talina, 25)
     
     # Blitting the start background
     screen.blit(background, (0, 0))
@@ -52,8 +67,12 @@ while done == False:
     
     # Blitting the title
     screen.blit(text1, [5, 25])
-
-
+    
+    # Bltitting the buttons and checking if there pressed
+    if easy.draw_button(screen):
+        difficulty = easy
+    if medium.draw_button(screen):
+        difficulty = medium
     
     # Draws behind the screen and flips it over so the user sees
     pygame.display.flip()
