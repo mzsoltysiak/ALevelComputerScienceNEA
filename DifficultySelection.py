@@ -40,8 +40,10 @@ clock = pygame.time.Clock()
 
 # Buttons
 
-easy = Button(100, 150, text="Easy", font=button_font, text_colour=BLACK)
-medium = Button(100, 250, text="Medium", font=button_font, text_colour=RED)
+easy = Button(75, 150, text="Easy", font=button_font, text_colour=RED)
+medium = Button(75, 250, text="Medium", font=button_font, text_colour=RED)
+hard = Button(75, 350, text="Hard", font=button_font, text_colour=RED)
+extreme = Button(75, 450, text="Extreme", font=button_font, text_colour=RED)
 
 # Program loop
 done = False
@@ -73,6 +75,10 @@ while done == False:
         difficulty = easy
     if medium.draw_button(screen):
         difficulty = medium
+    if hard.draw_button(screen):
+        difficulty = hard
+    if extreme.draw_button(screen):
+        difficulty = extreme
     
     # Draws behind the screen and flips it over so the user sees
     pygame.display.flip()
